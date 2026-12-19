@@ -8,7 +8,7 @@
      화면 1920x1080.  --photo 만큼 오른쪽은 사진 놓는 빈 자리로 비워 둡니다(디자인 없음).
      메뉴 글자·가격은 아래 본문에서 고치고, 공지는 화면의 공지 칸을 눌러 바로 적으면 됩니다. */
   :root {
-    --photo: 600px;        /* 오른쪽 사진 자리 폭. 0px 로 하면 디자인이 화면 전체를 씁니다 */
+    --photo: 927px;        /* 오른쪽 사진 자리 폭. 0px 로 하면 디자인이 화면 전체를 씁니다 */
     --ink: #161616; --paper: #f7f7f5; --soft: #6c6c69;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,9 +25,7 @@
 
   /* 제목 오른쪽 네모 칸 두 개: 위는 제목 글씨 윗선, 아래는 공지 칸 아랫선에 맞춤 */
   .box { position: absolute; top: 46px; height: 214px; border: 1px solid var(--ink); }
-  .box .cap, .pbox .cap { border-top: 0; padding: 7px 10px 6px; }
-  .pbox { display: flex; flex-direction: column; }
-  .pbox img { flex: 1; min-height: 0; }
+  .box .cap { border-top: 0; padding: 7px 10px 6px; }
   .box { display: flex; flex-direction: column; overflow: hidden; }
   .box img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 22%; }
   .box .ttl { font-size: 15px; line-height: 1; letter-spacing: -0.03em; padding: 8px 10px 7px; border-top: 1px solid var(--ink); }
@@ -38,15 +36,21 @@
   .box.a { left: 1393px; width: 479px; }    /* 추천 음악: 오른쪽 */
   .box.b { left: 884px; width: 479px; }     /* 두 칸 같은 크기, 사이 30px(메뉴 단 사이와 같음) */
 
-  /* 메뉴 사진 칸 두 개: 오른쪽 사진 자리에 위아래로. 위는 메뉴 단 윗선, 아래는 맨 아래 칸 아랫선에 맞춤 */
-  .pbox { position: absolute; left: 1320px; width: 552px; height: 358px; border: 1px solid var(--ink); overflow: hidden; }
-  .pbox.a { top: 294px; } .pbox.b { top: 682px; }
-  .pbox img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* 디저트: 윗선은 메뉴 단 윗선. 그 아래 1:1 사진 칸은 맨 아랫선에 맞춤 */
+  .dessert { position: absolute; left: 975px; top: 294px; width: 433.5px; }
+  .dessert .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+  .dessert .row { column-gap: 8px; }
+  .dessert .note { line-height: 1.45; }
+  .pic { position: absolute; left: 975px; top: 606.5px; width: 433.5px; height: 433.5px; border: 1px solid var(--ink); overflow: hidden; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .sketch { position: absolute; left: 884px; top: 22px; width: 444px; height: 238px; background: var(--paper) url("photos/pencil.jpg") center bottom / contain no-repeat; background-blend-mode: multiply; }
+  .sketch { position: absolute; left: 975px; top: 22px; width: 433.5px; height: 238px; background: var(--paper) url("photos/pencil.jpg") center bottom / contain no-repeat; background-blend-mode: multiply; }
+
+  /* 제목 뒤 크리스마스 무늬(12월) */
+  .xmas { position: absolute; left: 38px; top: 18px; width: 917px; height: 140px; fill: none; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
 
   /* 큰 이름 */
-  .mark { font-size: 99.6px; line-height: .98; letter-spacing: -0.048em; white-space: nowrap; margin-left: -5px; }
+  .mark { font-size: 110.8px; line-height: .98; letter-spacing: -0.048em; white-space: nowrap; margin-left: -5px; }
   .mark .kr { font-size: .93em; letter-spacing: -0.07em; margin-left: .16em; position: relative; top: -.012em; }
 
   /* 작은 글씨 공통(목차·머리 주석·안내표): 대문자, 살짝 벌린 자간 */
@@ -57,7 +61,8 @@
   .index div { padding: 6px 0 5px; border-bottom: 1px solid var(--ink); }
 
   /* 메뉴 세 단 */
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 30px; row-gap: 46px; margin-top: 34px; align-items: start; }
+  .cols { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 30px; margin-top: 34px; flex: 1; align-content: space-between; align-items: start; }
+  .c1 { grid-column: 1; } .c2 { grid-column: 2; }
   .cols > div { display: contents; }   /* 윗줄 묶음과 아랫줄 묶음이 각각 같은 높이에서 시작 */
   .sec h2 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 27px; line-height: 1; letter-spacing: -0.018em; text-transform: uppercase; word-spacing: 0.08em; padding: 10px 0 8px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); white-space: nowrap; }
   .sec h2 small { word-spacing: 0; font-weight: 400; }
@@ -70,16 +75,16 @@
   .row .p span + span { margin-left: 16px; }
 
   /* 아래: 공지(왼쪽 두 단) + 작은 안내표(오른쪽 한 단) */
-  .foot { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 30px; align-items: end; }
-  .notice { width: 806px; margin-top: 22px; }
+  .foot { position: absolute; left: 48px; right: 48px; bottom: 40px; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 30px; align-items: end; }
+  .notice { width: 897px; margin-top: 18px; }
   .cap { display: flex; justify-content: space-between; padding: 6px 0 5px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .cap span:last-child { letter-spacing: 0.08em; }
   .cap span.kr { letter-spacing: 0.04em; }
-  #notice { height: 82px; overflow: hidden; padding: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; word-spacing: -0.02em; outline: none; white-space: pre-wrap; cursor: text; border-bottom: 1px solid var(--ink); }
+  #notice { height: 75px; overflow: hidden; padding: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; word-spacing: -0.02em; outline: none; white-space: pre-wrap; cursor: text; border-bottom: 1px solid var(--ink); }
   #notice:empty::before { content: "여기를 눌러 이번달의 마음가짐을 적으세요"; color: #b4b4b0; }
   #notice:focus { background: #efefea; }
   .shot #notice:empty::before { content: ""; }
-  /* 아래 왼쪽 두 칸: 와이파이 · 계좌번호 */
+  /* 계좌번호 · 와이파이 칸 글씨 */
   .kv h3 { font-weight: 700; font-size: 27px; line-height: 1; letter-spacing: -0.018em; text-transform: uppercase; padding: 0 0 9px; }
   .kv > div:not(.cap) { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 6px; border-bottom: .5px solid rgba(22,22,22,.26); }
   .kv > div:last-child { border-bottom: 1px solid var(--ink); }
@@ -87,12 +92,23 @@
   .kv .cap span:last-child { letter-spacing: 0.04em; }
   .kv > div:not(.cap) span { font-size: 20px; line-height: 1.1; letter-spacing: -0.02em; text-transform: none; }   /* 농협·예금주·Name·Password: 값과 같은 크기 */
   .kv b { font-weight: 400; font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+  /* 그림 오른쪽 두 칸: 아래 사진 칸과 같은 폭, 아랫선은 마음가짐 칸 아랫선에 맞춤 */
+  .side { position: absolute; left: 1421px; width: 430px; bottom: calc(1080px - 249px); display: grid; grid-template-columns: 212px 1fr; column-gap: 22px; }
+  .side .kv > div:last-child { border-bottom: 0; }
+  /* 말풍선: 오른쪽 남자 입 쪽으로 꼬리 */
+  .bubble { position: absolute; left: 1346px; top: 88px; width: 527px; height: 173px; overflow: visible; }
+  .bubble path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .side .kv > div:not(.cap) span, .side .kv b { font-size: 19px; }
+  .info { grid-column: 2; }
+  .note { font-size: 12.5px; line-height: 1; letter-spacing: -0.02em; color: var(--soft); margin-top: 9px; }
   .info div { padding: 6px 0 5px; border-bottom: 1px solid var(--ink); text-transform: none; letter-spacing: -0.015em; font-size: 12px; }
   .info .cap2 { text-align: right; text-transform: uppercase; letter-spacing: 0.025em; font-size: 11.5px; border-top: 1px solid var(--ink); }
 </style>
 </head>
 <body>
 <div id="stage">
+ <!-- 제목 뒤 크리스마스 무늬: 색은 네 가지 모두 같은 밝기(흐린 회색과 동일)로 맞춤 -->
+ <svg class="xmas" viewBox="0 0 917 140" aria-hidden="true"><defs><path id="x-tree" stroke="#c4dbcc" fill="#dbe8de" d="M0-12L-5-5H-2.5L-8 2H-4L-10 9H10L4 2H8L2.5-5H5ZM-2 9V12.5H2V9"/><path id="x-star" stroke="#e6d3ae" fill="#eee3ce" d="M0-9L2.4-3.1 8.6-2.8 3.8 1.2 5.4 7.3 0 3.9-5.4 7.3-3.8 1.2-8.6-2.8-2.4-3.1Z"/><path id="x-snow" stroke="#c9d7e4" d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-2.6-8.6L0-6 2.6-8.6M-2.6 8.6L0 6 2.6 8.6M-8.8-1.6L-5.2-3-6-6.9M8.8 1.6L5.2 3 6 6.9M-8.8 1.6L-5.2 3-6 6.9M8.8-1.6L5.2-3 6-6.9"/><path id="x-cane" stroke="#eececd" fill="#f2e0df" d="M-4 11V-4A5 5 0 0 1 6-4V-2H2.6V-4A1.6 1.6 0 0 0-.6-4V11ZM-4 1L-.6-2M-4 6L-.6 3M-3.6-5.5L0-5.4M2.4-9L1.6-5.4"/><path id="x-gift" stroke="#eececd" fill="#f2e0df" d="M-9-4H9V0H-9ZM-7.6 0V10H7.6V0M0-4V10M0-4C-7-4-7-11-3-10 -1-9.5 0-6 0-4ZM0-4C7-4 7-11 3-10 1-9.5 0-6 0-4Z"/><path id="x-bell" stroke="#e6d3ae" fill="#eee3ce" d="M-8 6C-5 4-6-2-4-6-2-9.5 2-9.5 4-6 6-2 5 4 8 6ZM-2 6.4A2 2 0 0 0 2 6.4M0-8.6V-11"/><g id="x-holly"><path d="M0 2C-3-1-3-3-6-3-6-5-9-5-11-8-8-9-6-11-4-9-2-9-1-7-1-5 0-3 0-1 0 2ZM0 2C3-1 3-3 6-3 6-5 9-5 11-8 8-9 6-11 4-9 2-9 1-7 1-5 0-3 0-1 0 2Z" stroke="#c4dbcc" fill="#dbe8de"/><path d="M-2.5 5.5m-2.4 0a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M3 6m-2.4 0a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0" stroke="#eececd" fill="#f2e0df"/></g></defs><use href="#x-cane" transform="translate(21.8 25.9) rotate(9) scale(1.10)"/><use href="#x-tree" transform="translate(76.0 21.0) rotate(-8) scale(1.07)"/><use href="#x-cane" transform="translate(145.0 23.1) rotate(5) scale(1.18)"/><use href="#x-tree" transform="translate(210.6 25.6) rotate(9) scale(1.19)"/><use href="#x-holly" transform="translate(270.4 22.1) rotate(-18) scale(1.04)"/><use href="#x-star" transform="translate(324.1 23.5) rotate(-6) scale(1.23)"/><use href="#x-holly" transform="translate(390.8 21.7) rotate(-8) scale(1.22)"/><use href="#x-tree" transform="translate(456.3 23.9) rotate(-5) scale(1.08)"/><use href="#x-snow" transform="translate(519.4 22.2) rotate(6) scale(1.03)"/><use href="#x-gift" transform="translate(576.2 25.4) rotate(-15) scale(1.06)"/><use href="#x-snow" transform="translate(634.6 23.7) rotate(-4) scale(1.17)"/><use href="#x-cane" transform="translate(707.9 27.2) rotate(-5) scale(0.96)"/><use href="#x-snow" transform="translate(763.4 27.6) rotate(-17) scale(1.09)"/><use href="#x-tree" transform="translate(829.2 24.0) rotate(-22) scale(1.25)"/><use href="#x-holly" transform="translate(889.0 26.4) rotate(10) scale(0.96)"/><use href="#x-holly" transform="translate(53.2 68.6) rotate(-5) scale(1.07)"/><use href="#x-bell" transform="translate(110.9 68.8) rotate(-7) scale(0.97)"/><use href="#x-snow" transform="translate(179.4 69.6) rotate(-18) scale(1.09)"/><use href="#x-bell" transform="translate(233.6 66.9) rotate(10) scale(1.05)"/><use href="#x-snow" transform="translate(295.5 71.4) rotate(11) scale(1.19)"/><use href="#x-cane" transform="translate(358.1 73.1) rotate(-0) scale(1.06)"/><use href="#x-bell" transform="translate(423.9 66.3) rotate(-4) scale(1.13)"/><use href="#x-star" transform="translate(485.8 70.0) rotate(10) scale(1.08)"/><use href="#x-cane" transform="translate(552.7 72.0) rotate(21) scale(1.01)"/><use href="#x-bell" transform="translate(607.3 66.9) rotate(18) scale(0.96)"/><use href="#x-holly" transform="translate(672.6 68.7) rotate(9) scale(1.23)"/><use href="#x-gift" transform="translate(732.5 67.3) rotate(-5) scale(1.04)"/><use href="#x-holly" transform="translate(794.4 66.4) rotate(19) scale(1.18)"/><use href="#x-gift" transform="translate(853.0 71.1) rotate(16) scale(1.24)"/><use href="#x-tree" transform="translate(17.7 118.4) rotate(-20) scale(1.06)"/><use href="#x-star" transform="translate(85.9 116.8) rotate(1) scale(0.99)"/><use href="#x-cane" transform="translate(141.4 113.0) rotate(-10) scale(1.24)"/><use href="#x-star" transform="translate(201.3 113.8) rotate(14) scale(1.13)"/><use href="#x-tree" transform="translate(262.7 118.6) rotate(-11) scale(1.20)"/><use href="#x-holly" transform="translate(327.4 116.9) rotate(11) scale(1.12)"/><use href="#x-tree" transform="translate(389.0 113.5) rotate(-6) scale(1.10)"/><use href="#x-snow" transform="translate(451.9 118.0) rotate(-3) scale(1.07)"/><use href="#x-holly" transform="translate(519.7 117.9) rotate(-4) scale(0.98)"/><use href="#x-gift" transform="translate(578.4 115.4) rotate(16) scale(1.00)"/><use href="#x-cane" transform="translate(637.3 114.3) rotate(-12) scale(1.01)"/><use href="#x-star" transform="translate(698.3 117.4) rotate(-3) scale(1.03)"/><use href="#x-cane" transform="translate(766.4 118.5) rotate(-21) scale(1.19)"/><use href="#x-tree" transform="translate(821.7 114.2) rotate(15) scale(1.24)"/><use href="#x-bell" transform="translate(882.2 117.9) rotate(-15) scale(1.18)"/></svg>
  <div id="sheet">
 
   <div class="mark">2026 December<span class="kr">구상</span></div>
@@ -105,77 +121,54 @@
   <div class="cols">
     <!-- 1단 -->
     <div>
-      <div class="sec">
-        <h2>Caffeine<small>Hot 12oz&ensp;/&ensp;Iced 16oz</small></h2>
+      <div class="sec c1">
+        <h2>Coffee<small>Hot 12oz&ensp;/&ensp;Iced 16oz</small></h2>
         <div class="row"><span class="n">아메리카노</span><span class="p"><span>2,900</span><span>3,200</span></span></div>
         <div class="row"><span class="n">카페 라떼</span><span class="p"><span>3,400</span><span>3,700</span></span></div>
         <div class="row"><span class="n">바닐라 라떼</span><span class="p"><span>3,900</span><span>4,000</span></span></div>
         <div class="row"><span class="n">말차 라떼</span><span class="p"><span>4,200</span><span>4,500</span></span></div>
         <div class="row"><span class="n">밀크티</span><span class="p"><span>4,000</span><span>4,000</span></span></div>
       </div>
-      <div class="sec">
+      <div class="sec c1">
         <h2>With Cream<small>Only Iced 8oz</small></h2>
         <div class="row"><span class="n">크림 라떼</span><span class="p">5,500</span></div>
         <div class="row"><span class="n">땅콩버터크림 라떼</span><span class="p">5,700</span></div>
         <div class="row"><span class="n">말차 크림 라떼</span><span class="p">5,700</span></div>
       </div>
-    </div>
-
-    <!-- 2단 -->
-    <div>
-      <div class="sec">
+      <div class="sec c1">
         <h2>Beverage<small>Iced 16oz</small></h2>
         <div class="row"><span class="n">미숫 가루 쉐이크</span><span class="p">5,000</span></div>
         <div class="row"><span class="n">그릭 딸기 스무디</span><span class="p">6,500</span></div>
         <div class="row"><span class="n">라임 애플 브리즈</span><span class="p">5,000</span></div>
         <div class="row"><span class="n">자몽 레몬 에이드</span><span class="p">5,000</span></div>
       </div>
-      <div class="sec">
-        <h2>Tea<small>Hot&ensp;/&ensp;Iced</small></h2>
-        <div class="row"><span class="n">루이보스 카라멜 티</span><span class="p">3,200</span></div>
-        <div class="row"><span class="n">터키쉬 애플 티</span><span class="p">3,200</span></div>
-        <div class="row"><span class="n">스페니쉬 오렌지 티</span><span class="p">3,200</span></div>
-      </div>
     </div>
 
-    <!-- 3단 -->
+    <!-- 2단 -->
     <div>
-      <div class="sec">
-        <h2>Dessert</h2>
-        <div class="row"><span class="n">휘낭시에 플레인</span><span class="p">2,800</span></div>
-        <div class="row"><span class="n">휘낭시에 소금초코</span><span class="p">3,200</span></div>
-        <div class="row"><span class="n">휘낭시에 화이트바닐라빈</span><span class="p">3,500</span></div>
-        <div class="row"><span class="n">버터 토스트</span><span class="p">3,600</span></div>
-      </div>
-      <div class="sec">
+      <div class="sec c2">
         <h2>Filter Coffee</h2>
         <div class="row"><span class="n">에티오피아 시다모 벤사 칠라카 74158<em>와인, 블루베리, 포도, 자두</em></span><span class="p">7,000</span></div>
         <div class="row"><span class="n">에티오피아 시다모 봄베 마운틴 74158<em>크랜베리, 말린자두, 살구, 다크초콜릿, 블랙티</em></span><span class="p">7,000</span></div>
         <div class="row"><span class="n">콜롬비아 핀카 엘 아마네세르 게이샤<em>복숭아, 재스민, 오렌지, 화이트플로럴, 허벌티</em></span><span class="p">9,000</span></div>
         <div class="row"><span class="n">디카페인<em>다크초콜릿, 견과류</em></span><span class="p">5,000</span></div>
       </div>
+      <div class="sec c2">
+        <h2>Tea<small>Hot&ensp;/&ensp;Iced</small></h2>
+        <div class="row"><span class="n">루이보스 카라멜 티</span><span class="p">3,200</span></div>
+        <div class="row"><span class="n">터키쉬 애플 티</span><span class="p">3,200</span></div>
+        <div class="row"><span class="n">스페니쉬 오렌지 티</span><span class="p">3,200</span></div>
+        <p class="note">* 티들은 모두 카페인이 없습니다.</p>
+      </div>
     </div>
   </div>
 
   <div class="foot">
-    <div class="kv">
-      <h3>Wi-Fi</h3>
-      <div class="cap"><span>Wi-Fi</span><span>와이파이</span></div>
-      <div><span>Name</span><b>9sang 2.5g</b></div>
-      <div><span>Password</span><b>9sang1234</b></div>
-    </div>
-    <div class="kv">
-      <h3>계좌번호</h3>
-      <div class="cap"><span>Account</span><span>계좌번호</span></div>
-      <div><span>농협</span><b>352-1828-3081-33</b></div>
-      <div><span>예금주</span><b>강정순</b></div>
-    </div>
     <div class="info">
       <div class="cap2">Espresso Blending Status</div>
       <div><span>브라질, 콜롬비아, 과테말라, 페루</span></div>
       <div><span>중강배전 볶음</span></div>
       <div><span>산미 없음, 고소한 맛, 견과류</span></div>
-      <div><span>버터토스트는 주문 후 조리시간 3분 소요됩니다.</span></div>
     </div>
   </div>
 
@@ -184,9 +177,41 @@
  <!-- 제목 오른쪽 그림: 아랫선을 마음가짐 칸 아랫선에 맞춤 -->
  <div class="sketch"></div>
 
- <!-- 메뉴 사진: 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 칸에 꽉 차게 들어갑니다 -->
- <div class="pbox a"><div class="cap"><span>Menu</span><span>메뉴</span></div></div>
- <div class="pbox b"><div class="cap"><span>Menu</span><span>메뉴</span></div></div>
+ <!-- 그림 오른쪽: 계좌번호 · 와이파이 -->
+ <svg class="bubble" viewBox="0 0 527 173" aria-hidden="true"><path d="M54 34 V24 Q54 1 77 1 H503 Q526 1 526 24 V149 Q526 172 503 172 H77 Q54 172 54 149 V64 Q30 62 4 47 Q32 47 54 34 Z"/></svg>
+ <div class="side">
+    <div class="kv">
+      <h3>계좌번호</h3>
+      <div class="cap"><span>Account</span><span>계좌번호</span></div>
+      <div><span>농협</span><b>352-1828-3081-33</b></div>
+      <div><span>예금주</span><b>강정순</b></div>
+    </div>
+    <div class="kv">
+      <h3>Wi-Fi</h3>
+      <div class="cap"><span>Wi-Fi</span><span>와이파이</span></div>
+      <div><span>Name</span><b>9sang 2.5g</b></div>
+      <div><span>Password</span><b>9sang1234</b></div>
+    </div>
+ </div>
+
+ <!-- 디저트: 옆 칸들과 같은 제목·줄, 아래 두 열(휘낭시에 · 버터토스트) -->
+ <div class="sec dessert">
+   <h2>Dessert</h2>
+   <div class="two">
+     <div>
+       <div class="row"><b class="n">휘낭시에</b></div>
+       <div class="row"><span class="n">플레인</span><span class="p">2,800</span></div>
+       <div class="row"><span class="n">소금초코</span><span class="p">3,200</span></div>
+       <div class="row"><span class="n">화이트바닐라빈</span><span class="p">3,500</span></div>
+     </div>
+     <div>
+       <div class="row"><b class="n">버터토스트</b><span class="p">3,600</span></div>
+       <p class="note">* 버터토스트는 주문 후 조리시간 3분 소요됩니다.</p>
+     </div>
+   </div>
+ </div>
+ <!-- 토스트 사진(1:1): 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 꽉 차게 들어갑니다 -->
+ <div class="pic"><img src="photos/toast.jpg" alt="버터토스트"></div>
 
  <!-- 사진 자리: 아래 줄을 늘리거나 바꾸면 됩니다 -->
  <div id="photos">
@@ -208,6 +233,7 @@
   (function () {
     var box = document.getElementById('notice'), KEY = 'gusang-notice';
     var onWeb = location.protocol.indexOf('http') === 0;
+    var EVERY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 1000 : 30000;   // 작업 중인 맥에서는 1초, 공개 주소는 30초마다 확인
     function nocache(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); }
 
     if (onWeb) {
@@ -219,7 +245,7 @@
           .then(function (t) { t = t.replace(/\s+$/, ''); if (box.textContent !== t) box.textContent = t; })
           .catch(function () {});
       };
-      loadNotice(); setInterval(loadNotice, 30000);
+      loadNotice(); setInterval(loadNotice, EVERY);
 
       // 페이지 자체가 바뀌면(메뉴·가격·디자인) 스스로 새로 고칩니다.
       var seen = null;
@@ -228,7 +254,7 @@
           .then(function (r) { return r.ok ? r.text() : null; })
           .then(function (t) { if (t === null) return; if (seen === null) seen = t; else if (t !== seen) location.reload(); })
           .catch(function () {});
-      }, 30000);
+      }, EVERY);
       return;
     }
 
