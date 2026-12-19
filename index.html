@@ -93,7 +93,10 @@
   .kv > div:not(.cap) span { font-size: 20px; line-height: 1.1; letter-spacing: -0.02em; text-transform: none; }   /* 농협·예금주·Name·Password: 값과 같은 크기 */
   .kv b { font-weight: 400; font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
   /* 그림 오른쪽 두 칸: 아래 사진 칸과 같은 폭, 아랫선은 마음가짐 칸 아랫선에 맞춤 */
-  .side { position: absolute; left: 1421px; width: 430px; bottom: calc(1080px - 249px); display: grid; grid-template-columns: 212px 1fr; column-gap: 22px; }
+  .side { position: absolute; left: 1421px; width: 430px; bottom: calc(1080px - 243px); display: grid; grid-template-columns: 212px 1fr; column-gap: 22px; }
+  .side .kv h3 { padding-bottom: 11px; }
+  .side .kv h3 + div { border-top: 1px solid var(--ink); }
+  .side .kv > div:not(.cap) { padding: 12px 0 10px; }
   .side .kv > div:last-child { border-bottom: 0; }
   /* 말풍선: 오른쪽 남자 입 쪽으로 꼬리 */
   .bubble { position: absolute; left: 1346px; top: 88px; width: 527px; height: 173px; overflow: visible; }
@@ -182,13 +185,11 @@
  <div class="side">
     <div class="kv">
       <h3>계좌번호</h3>
-      <div class="cap"><span>Account</span><span>계좌번호</span></div>
       <div><span>농협</span><b>352-1828-3081-33</b></div>
       <div><span>예금주</span><b>강정순</b></div>
     </div>
     <div class="kv">
       <h3>Wi-Fi</h3>
-      <div class="cap"><span>Wi-Fi</span><span>와이파이</span></div>
       <div><span>Name</span><b>9sang 2.5g</b></div>
       <div><span>Password</span><b>9sang1234</b></div>
     </div>
