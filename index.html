@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>구상 Menu</title>
+<style>
+  /* 기준 레퍼런스: EIS Cafe 메뉴(흰 종이, 가는 고딕, 큰 이름, 줄마다 가는 선, 오른쪽 끝 가격).
+     화면 1920x1080.  --photo 만큼 오른쪽은 사진 놓는 빈 자리로 비워 둡니다(디자인 없음).
+     메뉴 글자·가격은 아래 본문에서 고치고, 공지는 화면의 공지 칸을 눌러 바로 적으면 됩니다. */
+  :root {
+    --photo: 600px;        /* 오른쪽 사진 자리 폭. 0px 로 하면 디자인이 화면 전체를 씁니다 */
+    --ink: #161616; --paper: #f7f7f5; --soft: #6c6c69;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+  body { font-family: "Helvetica Neue", "Apple SD Gothic Neo", Helvetica, Arial, sans-serif; color: var(--ink); font-weight: 400; font-kerning: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: center center; background: var(--paper); overflow: hidden; }
+  #sheet { position: absolute; left: 0; top: 0; bottom: 0; right: var(--photo); padding: 34px 48px 40px; display: flex; flex-direction: column; }
+
+  /* 오른쪽 사진 자리: photos 폴더의 사진을 위에서부터 차례로 놓습니다 */
+  #photos { position: absolute; top: 0; bottom: 0; right: 0; width: var(--photo); padding: 34px 48px 40px 0; display: flex; flex-direction: column; row-gap: 30px; }
+  #photos img { display: block; width: 100%; height: auto; }
+
+  /* 제목 오른쪽 네모 칸 두 개: 위는 제목 글씨 윗선, 아래는 공지 칸 아랫선에 맞춤 */
+  .box { position: absolute; top: 46px; height: 214px; border: 1px solid var(--ink); }
+  .box .cap, .pbox .cap { border-top: 0; padding: 7px 10px 6px; }
+  .pbox { display: flex; flex-direction: column; }
+  .pbox img { flex: 1; min-height: 0; }
+  .box.a { left: 884px; width: 479px; }
+  .box.b { left: 1393px; width: 479px; }     /* 두 칸 같은 크기, 사이 30px(메뉴 단 사이와 같음) */
+
+  /* 메뉴 사진 칸 두 개: 오른쪽 사진 자리에 위아래로. 위는 메뉴 단 윗선, 아래는 맨 아래 칸 아랫선에 맞춤 */
+  .pbox { position: absolute; left: 1320px; width: 552px; height: 358px; border: 1px solid var(--ink); overflow: hidden; }
+  .pbox.a { top: 294px; } .pbox.b { top: 682px; }
+  .pbox img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* 큰 이름 */
+  .mark { font-size: 99.6px; line-height: .98; letter-spacing: -0.048em; white-space: nowrap; margin-left: -5px; }
+  .mark .kr { font-size: .93em; letter-spacing: -0.07em; margin-left: .16em; position: relative; top: -.012em; }
+
+  /* 작은 글씨 공통(목차·머리 주석·안내표): 대문자, 살짝 벌린 자간 */
+  .index div, .sec h2 small, .cap, .info div { font-size: 11.5px; line-height: 1; letter-spacing: 0.025em; text-transform: uppercase; }
+
+  /* 작은 목차: 두 단, 줄마다 가는 선 */
+  .index { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+  .index div { padding: 6px 0 5px; border-bottom: 1px solid var(--ink); }
+
+  /* 메뉴 세 단 */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 30px; row-gap: 46px; margin-top: 34px; align-items: start; }
+  .cols > div { display: contents; }   /* 윗줄 묶음과 아랫줄 묶음이 각각 같은 높이에서 시작 */
+  .sec h2 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 27px; line-height: 1; letter-spacing: -0.018em; text-transform: uppercase; word-spacing: 0.08em; padding: 10px 0 8px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  .sec h2 small { word-spacing: 0; font-weight: 400; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; column-gap: 18px; font-size: 22px; line-height: 1.12; padding: 9px 0 7px; border-bottom: .5px solid rgba(22,22,22,.26); }
+  .row .n { letter-spacing: -0.035em; word-spacing: -0.02em; }
+  .row .n small { font-size: 12.5px; letter-spacing: -0.02em; margin-left: 7px; color: var(--soft); }
+  .row .n em { display: block; font-style: normal; font-size: 12.5px; line-height: 1; letter-spacing: -0.02em; color: var(--soft); margin-top: 5px; padding-bottom: 1px; }
+  .row .p { white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.012em; }
+  .row .p span { display: inline-block; min-width: 58px; text-align: right; }
+  .row .p span + span { margin-left: 16px; }
+
+  /* 아래: 공지(왼쪽 두 단) + 작은 안내표(오른쪽 한 단) */
+  .foot { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 30px; align-items: end; }
+  .notice { width: 806px; margin-top: 22px; }
+  .cap { display: flex; justify-content: space-between; padding: 6px 0 5px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .cap span:last-child { letter-spacing: 0.08em; }
+  #notice { height: 82px; overflow: hidden; padding: 10px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.035em; word-spacing: -0.02em; outline: none; white-space: pre-wrap; cursor: text; border-bottom: 1px solid var(--ink); }
+  #notice:empty::before { content: "여기를 눌러 오늘 공지를 적으세요"; color: #b4b4b0; }
+  #notice:focus { background: #efefea; }
+  .shot #notice:empty::before { content: ""; }
+  /* 아래 왼쪽 두 칸: 와이파이 · 계좌번호 */
+  .kv h3 { font-weight: 700; font-size: 27px; line-height: 1; letter-spacing: -0.018em; text-transform: uppercase; padding: 0 0 9px; }
+  .kv > div:not(.cap) { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 6px; border-bottom: .5px solid rgba(22,22,22,.26); }
+  .kv > div:last-child { border-bottom: 1px solid var(--ink); }
+  .kv span { font-size: 11.5px; letter-spacing: 0.025em; text-transform: uppercase; }
+  .kv .cap span:last-child { letter-spacing: 0.04em; }
+  .kv > div:not(.cap) span { font-size: 20px; line-height: 1.1; letter-spacing: -0.02em; text-transform: none; }   /* 농협·예금주·Name·Password: 값과 같은 크기 */
+  .kv b { font-weight: 400; font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+  .info div { padding: 6px 0 5px; border-bottom: 1px solid var(--ink); text-transform: none; letter-spacing: -0.015em; font-size: 12px; }
+  .info .cap2 { text-align: right; text-transform: uppercase; letter-spacing: 0.025em; font-size: 11.5px; border-top: 1px solid var(--ink); }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="sheet">
+
+  <div class="mark">2026 December<span class="kr">구상</span></div>
+
+  <div class="notice">
+    <div class="cap"><span>Notice</span><span>공지</span></div>
+    <div id="notice" contenteditable="true" spellcheck="false"></div>
+  </div>
+
+  <div class="cols">
+    <!-- 1단 -->
+    <div>
+      <div class="sec">
+        <h2>Caffeine<small>Hot 12oz&ensp;/&ensp;Iced 16oz</small></h2>
+        <div class="row"><span class="n">아메리카노</span><span class="p"><span>2,900</span><span>3,200</span></span></div>
+        <div class="row"><span class="n">카페 라떼</span><span class="p"><span>3,400</span><span>3,700</span></span></div>
+        <div class="row"><span class="n">바닐라 라떼</span><span class="p"><span>3,900</span><span>4,000</span></span></div>
+        <div class="row"><span class="n">말차 라떼</span><span class="p"><span>4,200</span><span>4,500</span></span></div>
+        <div class="row"><span class="n">밀크티</span><span class="p"><span>4,000</span><span>4,000</span></span></div>
+      </div>
+      <div class="sec">
+        <h2>With Cream<small>Only Iced 8oz</small></h2>
+        <div class="row"><span class="n">크림 라떼</span><span class="p">5,500</span></div>
+        <div class="row"><span class="n">땅콩버터크림 라떼</span><span class="p">5,700</span></div>
+        <div class="row"><span class="n">말차 크림 라떼</span><span class="p">5,700</span></div>
+      </div>
+    </div>
+
+    <!-- 2단 -->
+    <div>
+      <div class="sec">
+        <h2>Beverage<small>Iced 16oz</small></h2>
+        <div class="row"><span class="n">미숫가루 쉐이크</span><span class="p">5,000</span></div>
+        <div class="row"><span class="n">그릭 딸기 스무디</span><span class="p">6,500</span></div>
+        <div class="row"><span class="n">라임 애플 브리즈</span><span class="p">5,000</span></div>
+        <div class="row"><span class="n">자몽 레몬 에이드</span><span class="p">5,000</span></div>
+      </div>
+      <div class="sec">
+        <h2>Tea<small>Hot&ensp;/&ensp;Iced</small></h2>
+        <div class="row"><span class="n">루이보스 카라멜 티</span><span class="p">3,200</span></div>
+        <div class="row"><span class="n">터키쉬 애플 티</span><span class="p">3,200</span></div>
+        <div class="row"><span class="n">스페니쉬 오렌지 티</span><span class="p">3,200</span></div>
+      </div>
+    </div>
+
+    <!-- 3단 -->
+    <div>
+      <div class="sec">
+        <h2>Dessert</h2>
+        <div class="row"><span class="n">휘낭시에 플레인</span><span class="p">2,800</span></div>
+        <div class="row"><span class="n">휘낭시에 소금초코</span><span class="p">3,200</span></div>
+        <div class="row"><span class="n">휘낭시에 화이트바닐라빈</span><span class="p">3,500</span></div>
+        <div class="row"><span class="n">버터 토스트</span><span class="p">3,600</span></div>
+      </div>
+      <div class="sec">
+        <h2>Filter Coffee</h2>
+        <div class="row"><span class="n">에티오피아 시다모 벤사 칠라카 74158<em>와인, 블루베리, 포도, 자두</em></span><span class="p">7,000</span></div>
+        <div class="row"><span class="n">에티오피아 시다모 봄베 마운틴 74158<em>크랜베리, 말린자두, 살구, 다크초콜릿, 블랙티</em></span><span class="p">7,000</span></div>
+        <div class="row"><span class="n">콜롬비아 핀카 엘 아마네세르 게이샤<em>복숭아, 재스민, 오렌지, 화이트플로럴, 허벌티</em></span><span class="p">9,000</span></div>
+        <div class="row"><span class="n">디카페인<em>다크초콜릿, 견과류</em></span><span class="p">5,000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="kv">
+      <h3>Wi-Fi</h3>
+      <div class="cap"><span>Wi-Fi</span><span>와이파이</span></div>
+      <div><span>Name</span><b>9sang 2.5g</b></div>
+      <div><span>Password</span><b>9sang1234</b></div>
+    </div>
+    <div class="kv">
+      <h3>계좌번호</h3>
+      <div class="cap"><span>Account</span><span>계좌번호</span></div>
+      <div><span>농협</span><b>352-1828-3081-33</b></div>
+      <div><span>예금주</span><b>강정순</b></div>
+    </div>
+    <div class="info">
+      <div class="cap2">Espresso Blending Status</div>
+      <div><span>브라질, 콜롬비아, 과테말라, 페루</span></div>
+      <div><span>중강배전 볶음</span></div>
+      <div><span>산미 없음, 고소한 맛, 견과류</span></div>
+      <div><span>버터토스트는 주문 후 조리시간 3분 소요됩니다.</span></div>
+    </div>
+  </div>
+
+ </div>
+
+ <div class="box a"><div class="cap"><span>Music</span><span>추천 음악</span></div></div>
+ <div class="box b"><div class="cap"><span>Movie</span><span>추천 영화</span></div></div>
+
+ <!-- 메뉴 사진: 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 칸에 꽉 차게 들어갑니다 -->
+ <div class="pbox a"><div class="cap"><span>Menu</span><span>메뉴</span></div></div>
+ <div class="pbox b"><div class="cap"><span>Menu</span><span>메뉴</span></div></div>
+
+ <!-- 사진 자리: 아래 줄을 늘리거나 바꾸면 됩니다 -->
+ <div id="photos">
+ </div>
+</div>
+
+<script>
+  // 화면 크기에 맞춰 1920x1080 판을 통째로 키우거나 줄입니다.
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById('stage').style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+  if (location.search.indexOf('shot') >= 0) document.documentElement.classList.add('shot');   // 이미지로 뽑을 때: 안내 글씨 숨김
+
+  // 공지
+  //  - 웹 주소로 열었을 때: 같은 폴더의 notice.txt 내용을 보여 줍니다(노트북에서 그 파일을 고쳐 올리면 바뀜).
+  //  - 파일을 직접 열었을 때: 칸을 눌러 적으면 이 컴퓨터에 저장됩니다.
+  (function () {
+    var box = document.getElementById('notice'), KEY = 'gusang-notice';
+    var onWeb = location.protocol.indexOf('http') === 0;
+    function nocache(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); }
+
+    if (onWeb) {
+      box.removeAttribute('contenteditable');
+      document.documentElement.classList.add('shot');            // 안내 글씨 숨김
+      var loadNotice = function () {
+        fetch(nocache('notice.txt'), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) { t = t.replace(/\s+$/, ''); if (box.textContent !== t) box.textContent = t; })
+          .catch(function () {});
+      };
+      loadNotice(); setInterval(loadNotice, 30000);
+
+      // 페이지 자체가 바뀌면(메뉴·가격·디자인) 스스로 새로 고칩니다.
+      var seen = null;
+      setInterval(function () {
+        fetch(nocache(location.pathname), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : null; })
+          .then(function (t) { if (t === null) return; if (seen === null) seen = t; else if (t !== seen) location.reload(); })
+          .catch(function () {});
+      }, 30000);
+      return;
+    }
+
+    try { var saved = localStorage.getItem(KEY); if (saved) box.textContent = saved; } catch (e) {}
+    box.addEventListener('input', function () {
+      if (!box.textContent.trim()) box.innerHTML = '';
+      try { localStorage.setItem(KEY, box.innerText.replace(/\n+$/, '')); } catch (e) {}
+    });
+    box.addEventListener('paste', function (e) {       // 붙여넣기는 글자만
+      e.preventDefault();
+      document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text'));
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.blur(); });
+  })();
+</script>
+</body>
+</html>
