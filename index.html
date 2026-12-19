@@ -28,6 +28,9 @@
   .box .cap, .pbox .cap { border-top: 0; padding: 7px 10px 6px; }
   .pbox { display: flex; flex-direction: column; }
   .pbox img { flex: 1; min-height: 0; }
+  .box { display: flex; flex-direction: column; overflow: hidden; }
+  .box img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 22%; }
+  .box .ttl { font-size: 15px; line-height: 1; letter-spacing: -0.03em; padding: 8px 10px 7px; border-top: 1px solid var(--ink); }
   .box.a { left: 884px; width: 479px; }
   .box.b { left: 1393px; width: 479px; }     /* 두 칸 같은 크기, 사이 30px(메뉴 단 사이와 같음) */
 
@@ -172,7 +175,7 @@
  </div>
 
  <div class="box a"><div class="cap"><span>Music</span><span>추천 음악</span></div></div>
- <div class="box b"><div class="cap"><span>Movie</span><span>추천 영화</span></div></div>
+ <div class="box b"><div class="cap"><span>Movie</span><span>추천 영화</span></div><img src="photos/movie.jpg" alt=""><div class="ttl">파괴지왕</div></div>
 
  <!-- 메뉴 사진: 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 칸에 꽉 차게 들어갑니다 -->
  <div class="pbox a"><div class="cap"><span>Menu</span><span>메뉴</span></div></div>
