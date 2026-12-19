@@ -72,8 +72,9 @@
   .notice { width: 806px; margin-top: 22px; }
   .cap { display: flex; justify-content: space-between; padding: 6px 0 5px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .cap span:last-child { letter-spacing: 0.08em; }
+  .cap span.kr { letter-spacing: 0.04em; }
   #notice { height: 82px; overflow: hidden; padding: 10px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.035em; word-spacing: -0.02em; outline: none; white-space: pre-wrap; cursor: text; border-bottom: 1px solid var(--ink); }
-  #notice:empty::before { content: "여기를 눌러 오늘 공지를 적으세요"; color: #b4b4b0; }
+  #notice:empty::before { content: "여기를 눌러 이번달의 마음가짐을 적으세요"; color: #b4b4b0; }
   #notice:focus { background: #efefea; }
   .shot #notice:empty::before { content: ""; }
   /* 아래 왼쪽 두 칸: 와이파이 · 계좌번호 */
@@ -95,7 +96,7 @@
   <div class="mark">2026 December<span class="kr">구상</span></div>
 
   <div class="notice">
-    <div class="cap"><span>Notice</span><span>공지</span></div>
+    <div class="cap"><span class="kr">이번달의 마음가짐</span><span></span></div>
     <div id="notice" contenteditable="true" spellcheck="false"></div>
   </div>
 
