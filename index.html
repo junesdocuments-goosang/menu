@@ -42,9 +42,10 @@
   .dessert .row { column-gap: 8px; }
   .dessert .note { line-height: 1.45; }
   .pic { position: absolute; left: 1529px; top: 294px; width: 252.5px; height: 252.5px; border: 1px solid var(--ink); overflow: hidden; }
+  .cats { position: absolute; left: 975px; top: 614px; width: 897px; height: auto; display: block; mix-blend-mode: multiply; }
   .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .sketch { position: absolute; left: 975px; top: 22px; width: 433.5px; height: 238px; background: var(--paper) url("photos/pencil.jpg") center bottom / contain no-repeat; background-blend-mode: multiply; }
+  .sketch { position: absolute; left: 945px; top: 22px; width: 433.5px; height: 238px; background: var(--paper) url("photos/men.png") center bottom / 418px 238px no-repeat; background-blend-mode: multiply; }
 
   /* 제목 뒤 크리스마스 무늬(12월) */
   .xmas { position: absolute; left: 38px; top: 18px; width: 917px; height: 140px; fill: none; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
@@ -92,18 +93,23 @@
   .kv .cap span:last-child { letter-spacing: 0.04em; }
   .kv > div:not(.cap) span { font-size: 20px; line-height: 1.1; letter-spacing: -0.02em; text-transform: none; }   /* 농협·예금주·Name·Password: 값과 같은 크기 */
   .kv b { font-weight: 400; font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
-  /* 그림 오른쪽 두 칸: 아래 사진 칸과 같은 폭, 아랫선은 마음가짐 칸 아랫선에 맞춤 */
-  .side { position: absolute; left: 1409px; width: 446px; bottom: calc(1080px - 243px); display: grid; grid-template-columns: 167px 1fr 87px; column-gap: 15px; align-items: end; }
+  /* 제목 아래 계좌번호 · 와이파이: 폭은 아래 메뉴 두 단과 같고 전체 높이는 예전 마음가짐 칸과 같음 */
+  .pay { position: relative; width: 897px; height: 99.7px; margin-top: 18px; display: grid; grid-template-columns: 433.5px 1fr 87px; column-gap: 30px; align-items: stretch; }
+  .pay .kv { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: grid; grid-template-rows: 31px 1fr 1fr; }
+  .pay .kv h3 { font-size: 19px; line-height: 31px; padding: 0; border-bottom: 1px solid var(--ink); }
+  .pay .kv > div:not(.cap) { padding: 0; align-items: center; }
+  .pay .kv > div:last-child { border-bottom: 0; }
+  .pay .kv > div:not(.cap) span, .pay .kv b { font-size: 18px; line-height: 1; }
+  /* 말풍선 안 글: notice.txt 내용 */
+  .say { position: absolute; left: 1392px; top: 46px; width: 480px; height: 214px; }
+  .say .lab { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 13px; line-height: 1; letter-spacing: -0.02em; }
+  .say #notice { position: absolute; left: 30px; right: 30px; top: 40px; bottom: 18px; height: auto; border-bottom: 0; font-size: 38px; line-height: 1.32; word-break: keep-all; text-wrap: balance; }
   /* 와이파이 QR: 찍으면 바로 연결. 이름·비밀번호를 바꾸면 QR도 새로 만들어야 함 */
-  .qr svg { display: block; width: 87px; height: 87px; margin-bottom: 7px; }
-  .side .kv h3 { padding-bottom: 11px; }
-  .side .kv h3 + div { border-top: 1px solid var(--ink); }
-  .side .kv > div:not(.cap) { padding: 12px 0 10px; }
-  .side .kv > div:last-child { border-bottom: 0; }
+  .qr { align-self: center; }
+  .qr svg { display: block; width: 87px; height: 87px; }
   /* 말풍선: 오른쪽 남자 입 쪽으로 꼬리 */
-  .bubble { position: absolute; left: 1346px; top: 88px; width: 527px; height: 173px; overflow: visible; }
+  .bubble { position: absolute; left: 1346px; top: 45px; width: 527px; height: 216px; overflow: visible; }
   .bubble path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-  .side .kv > div:not(.cap) span, .side .kv b { font-size: 16px; line-height: 21px; }
   .info { grid-column: 2; }
   .note { font-size: 12.5px; line-height: 1; letter-spacing: -0.02em; color: var(--soft); margin-top: 9px; }
   .info div { padding: 6px 0 5px; border-bottom: 1px solid var(--ink); text-transform: none; letter-spacing: -0.015em; font-size: 12px; }
@@ -118,9 +124,18 @@
 
   <div class="mark">2026 December<span class="kr">구상</span></div>
 
-  <div class="notice">
-    <div class="cap"><span class="kr">이번달의 마음가짐</span><span></span></div>
-    <div id="notice" contenteditable="true" spellcheck="false"></div>
+  <div class="pay">
+    <div class="kv">
+      <h3>계좌번호</h3>
+      <div><span>농협</span><b>352-1828-3081-33</b></div>
+      <div><span>예금주</span><b>강정순</b></div>
+    </div>
+    <div class="kv">
+      <h3>Wi-Fi</h3>
+      <div><span>Name</span><b>9sang_2.5G</b></div>
+      <div><span>Password</span><b>9sang1234</b></div>
+    </div>
+    <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="와이파이 QR"><path fill="#161616" d="M0 0h7v1h-7zM10 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h4v1h-4zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h4v1h-4zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM16 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h3v1h-3zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM15 8h4v1h-4zM20 8h1v1h-1zM22 8h5v1h-5zM1 9h2v1h-2zM4 9h2v1h-2zM11 9h1v1h-1zM13 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h2v1h-2zM13 10h2v1h-2zM16 10h3v1h-3zM20 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h2v1h-2zM28 11h1v1h-1zM0 12h3v1h-3zM4 12h3v1h-3zM11 12h2v1h-2zM14 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM25 12h4v1h-4zM0 13h3v1h-3zM5 13h1v1h-1zM7 13h4v1h-4zM12 13h1v1h-1zM15 13h2v1h-2zM19 13h2v1h-2zM22 13h1v1h-1zM25 13h4v1h-4zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM15 14h3v1h-3zM19 14h1v1h-1zM23 14h1v1h-1zM26 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h3v1h-3zM0 16h1v1h-1zM2 16h2v1h-2zM5 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h4v1h-4zM21 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM12 17h3v1h-3zM19 17h1v1h-1zM24 17h2v1h-2zM27 17h2v1h-2zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h3v1h-3zM9 18h1v1h-1zM11 18h7v1h-7zM20 18h1v1h-1zM23 18h2v1h-2zM27 18h1v1h-1zM0 19h1v1h-1zM2 19h2v1h-2zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM18 19h2v1h-2zM21 19h5v1h-5zM28 19h1v1h-1zM0 20h1v1h-1zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h2v1h-2zM18 20h1v1h-1zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM12 21h1v1h-1zM19 21h2v1h-2zM24 21h3v1h-3zM0 22h7v1h-7zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h3v1h-3zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h3v1h-3zM19 24h6v1h-6zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h5v1h-5zM18 25h2v1h-2zM22 25h2v1h-2zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h3v1h-3zM19 26h1v1h-1zM21 26h2v1h-2zM25 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h5v1h-5zM18 27h3v1h-3zM23 27h1v1h-1zM26 27h3v1h-3zM0 28h7v1h-7zM8 28h1v1h-1zM12 28h6v1h-6zM19 28h1v1h-1zM21 28h2v1h-2zM24 28h4v1h-4z"/></svg></div>
   </div>
 
   <div class="cols">
@@ -182,20 +197,11 @@
  <!-- 제목 오른쪽 그림: 아랫선을 마음가짐 칸 아랫선에 맞춤 -->
  <div class="sketch"></div>
 
- <!-- 그림 오른쪽: 계좌번호 · 와이파이 -->
- <svg class="bubble" viewBox="0 0 527 173" aria-hidden="true"><path d="M46 34 V24 Q46 1 69 1 H503 Q526 1 526 24 V149 Q526 172 503 172 H69 Q46 172 46 149 V64 Q26 62 4 47 Q28 47 46 34 Z"/></svg>
- <div class="side">
-    <div class="kv">
-      <h3>계좌번호</h3>
-      <div><span>농협</span><b>352-1828-3081-33</b></div>
-      <div><span>예금주</span><b>강정순</b></div>
-    </div>
-    <div class="kv">
-      <h3>Wi-Fi</h3>
-      <div><span>Name</span><b>9sang_2.5G</b></div>
-      <div><span>Password</span><b>9sang1234</b></div>
-    </div>
-    <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="와이파이 QR"><path fill="#161616" d="M0 0h7v1h-7zM10 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h4v1h-4zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h4v1h-4zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM16 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h3v1h-3zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM15 8h4v1h-4zM20 8h1v1h-1zM22 8h5v1h-5zM1 9h2v1h-2zM4 9h2v1h-2zM11 9h1v1h-1zM13 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h2v1h-2zM13 10h2v1h-2zM16 10h3v1h-3zM20 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h2v1h-2zM28 11h1v1h-1zM0 12h3v1h-3zM4 12h3v1h-3zM11 12h2v1h-2zM14 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM25 12h4v1h-4zM0 13h3v1h-3zM5 13h1v1h-1zM7 13h4v1h-4zM12 13h1v1h-1zM15 13h2v1h-2zM19 13h2v1h-2zM22 13h1v1h-1zM25 13h4v1h-4zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM15 14h3v1h-3zM19 14h1v1h-1zM23 14h1v1h-1zM26 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h3v1h-3zM0 16h1v1h-1zM2 16h2v1h-2zM5 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h4v1h-4zM21 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM12 17h3v1h-3zM19 17h1v1h-1zM24 17h2v1h-2zM27 17h2v1h-2zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h3v1h-3zM9 18h1v1h-1zM11 18h7v1h-7zM20 18h1v1h-1zM23 18h2v1h-2zM27 18h1v1h-1zM0 19h1v1h-1zM2 19h2v1h-2zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM18 19h2v1h-2zM21 19h5v1h-5zM28 19h1v1h-1zM0 20h1v1h-1zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h2v1h-2zM18 20h1v1h-1zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM12 21h1v1h-1zM19 21h2v1h-2zM24 21h3v1h-3zM0 22h7v1h-7zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h3v1h-3zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h3v1h-3zM19 24h6v1h-6zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h5v1h-5zM18 25h2v1h-2zM22 25h2v1h-2zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h3v1h-3zM19 26h1v1h-1zM21 26h2v1h-2zM25 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h5v1h-5zM18 27h3v1h-3zM23 27h1v1h-1zM26 27h3v1h-3zM0 28h7v1h-7zM8 28h1v1h-1zM12 28h6v1h-6zM19 28h1v1h-1zM21 28h2v1h-2zM24 28h4v1h-4z"/></svg></div>
+ <!-- 그림 오른쪽 말풍선: 이번달의 마음가짐 -->
+ <svg class="bubble" viewBox="0 0 527 216" aria-hidden="true"><path d="M46 81 V24 Q46 1 69 1 H503 Q526 1 526 24 V192 Q526 215 503 215 H69 Q46 215 46 192 V101 L30 91 L46 81 Z"/></svg>
+ <div class="say">
+   <div class="lab">이번달의 마음가짐</div>
+   <div id="notice" contenteditable="true" spellcheck="false"></div>
  </div>
 
  <!-- 디저트: 옆 칸들과 같은 제목·줄, 아래 두 열(휘낭시에 · 버터토스트) -->
@@ -216,6 +222,7 @@
  </div>
  <!-- 토스트 사진(1:1): 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 꽉 차게 들어갑니다 -->
  <div class="pic"><img src="photos/toast.jpg" alt="버터토스트"></div>
+ <img class="cats" src="photos/cats.png" alt="꼬미 찌찌 악질이 홀씨 삐 똥꾸 삶이 밤이 빠">
 
  <!-- 사진 자리: 아래 줄을 늘리거나 바꾸면 됩니다 -->
  <div id="photos">
