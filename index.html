@@ -43,6 +43,12 @@
   .dessert .note { line-height: 1.45; }
   .pic { position: absolute; left: 1529px; top: 294px; width: 252.5px; height: 252.5px; border: 1px solid var(--ink); overflow: hidden; }
   .cats { position: absolute; left: 975px; top: 614px; width: 897px; height: auto; display: block; mix-blend-mode: multiply; }
+  /* 품절: 줄은 흐리게 긋고 '품절' 표시, 사진은 흐리게. 다시 팔 때는 두 곳의 soldout만 지우면 됨 */
+  .row.soldout .n, .row.soldout s { color: #a5a5a1; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .row.soldout i { font-style: normal; font-size: 14px; font-weight: 700; line-height: 1; color: var(--paper); background: var(--ink); padding: 4px 6px 3px; margin-right: 8px; position: relative; top: -2px; }
+  .pic.soldout img { filter: grayscale(1); opacity: .45; }
+  .pic.soldout i { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-style: normal; font-size: 30px; font-weight: 700; letter-spacing: .02em; color: var(--paper); background: var(--ink); padding: 9px 18px 8px; text-align: center; line-height: 1; white-space: nowrap; }
+  .pic.soldout i small { display: block; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; margin-top: 7px; }
   .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   .sketch { position: absolute; left: 945px; top: 22px; width: 433.5px; height: 238px; background: var(--paper) url("photos/men.png") center bottom / 418px 238px no-repeat; background-blend-mode: multiply; }
@@ -215,13 +221,13 @@
        <div class="row"><span class="n">화이트바닐라빈</span><span class="p">3,500</span></div>
      </div>
      <div>
-       <div class="row"><b class="n">버터토스트</b><span class="p">3,600</span></div>
+       <div class="row soldout"><b class="n">버터토스트</b><span class="p"><i>품절</i><s>3,600</s></span></div>
        <p class="note">* 버터토스트는 주문 후 조리시간 3분 소요됩니다.</p>
      </div>
    </div>
  </div>
  <!-- 토스트 사진(1:1): 칸 안에 <img src="photos/파일이름.jpg"> 를 넣으면 꽉 차게 들어갑니다 -->
- <div class="pic"><img src="photos/toast.jpg" alt="버터토스트"></div>
+ <div class="pic soldout"><img src="photos/toast.jpg" alt="버터토스트"><i>품절<small>낼 들어와용</small></i></div>
  <img class="cats" src="photos/cats.png" alt="꼬미 찌찌 악질이 홀씨 삐 똥꾸 삶이 밤이 빠">
 
  <!-- 사진 자리: 아래 줄을 늘리거나 바꾸면 됩니다 -->
